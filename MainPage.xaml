@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Funcionesdeldispositivo.MainPage"
+             x:Name="PageRoot"
+             Title="Personas">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Registro de personas" Style="{StaticResource Headline}" />
+            <Entry Placeholder="Nombre (obligatorio)" Text="{Binding Nombre}" />
+            <Entry Placeholder="Apellidos (obligatorio)" Text="{Binding Apellidos}" />
+            <Grid ColumnDefinitions="120,*" ColumnSpacing="14">
+                <Image Source="{Binding FotografiaSource}" HeightRequest="120" WidthRequest="120" Aspect="AspectFill"
+                       SemanticProperties.Description="Vista previa de la fotografía" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="8">
+                    <Label Text="{Binding TextoFoto}" />
+                    <FlexLayout Wrap="Wrap" Direction="Row">
+                        <Button Text="Tomar fotografía" Command="{Binding CapturarFotografiaCommand}" Margin="0,0,8,8" />
+                        <Button Text="Elegir de galería" Command="{Binding SeleccionarFotografiaCommand}" Margin="0,0,8,8" />
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Grid>
+            <Button Text="Obtener ubicación" Command="{Binding ObtenerUbicacionCommand}" HorizontalOptions="Start" />
+            <Label Text="{Binding TextoUbicacion}" />
+            <FlexLayout Wrap="Wrap" Direction="Row">
+                <Button Text="{Binding TextoGuardar}" Command="{Binding GuardarCommand}" Margin="0,0,8,8" />
+                <Button Text="Cancelar edición" Command="{Binding CancelarEdicionCommand}" IsVisible="{Binding EstaEditando}" Margin="0,0,8,8" />
+            </FlexLayout>
+            <Label Text="{Binding EstadoMensaje}" TextColor="{AppThemeBinding Light=#364152, Dark=#D0D5DD}" />
+            <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#D0D5DD, Dark=#475467}" />
+            <Label Text="Personas guardadas" Style="{StaticResource Headline}" />
+            <CollectionView ItemsSource="{Binding Personas}" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Todavía no hay personas registradas." Padding="8" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="{AppThemeBinding Light=#D0D5DD, Dark=#475467}" StrokeThickness="1" Padding="10" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="80,*" ColumnSpacing="12">
+                                <Image Source="{Binding FotografiaSource}" HeightRequest="80" WidthRequest="80" Aspect="AspectFill" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Label Text="{Binding NombreCompleto}" FontAttributes="Bold" />
+                                    <Label Text="{Binding TextoUbicacion}" FontSize="12" />
+                                    <FlexLayout Wrap="Wrap" Direction="Row">
+                                        <Button Text="Editar" Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.EditarCommand}"
+                                                CommandParameter="{Binding .}" Margin="0,0,8,0" />
+                                        <Button Text="Abrir mapa" IsVisible="{Binding TieneUbicacion}"
+                                                Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.AbrirMapaCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
